@@ -1,0 +1,131 @@
+\chapter{Implementacja aplikacji}
+
+\section{Najważniejsze moduły systemu}
+W projekcie nie ma zbędnych modułów, 
+każdy moduł odpowiada za konkretną funkcjonalność i tabeli w bazie danych.
+Moduł uczniów służy do zarządzania danymi kursantów. 
+Moduł lektorów przechowuje dane nauczycieli i ich specjalizację językową. 
+Moduł kursów przechowuje nazwę kursu, język, poziom i cenę. 
+Moduł grup pozwala połączyć kurs z lektorem. 
+Moduł zapisów przypisuje ucznia do grupy. 
+Moduł płatności pozwala dodać informację o kwocie i statusie płatności.
+
+\section{Logika działania aplikacji}
+
+Po uruchomieniu aplikacja połączy się z bazą danych i 
+ładuje dane do widoków. Użytkownik wybiera moduł z panelu wyboru.
+Na przykład, wybierając moduł uczniów, 
+użytkownik zobaczy tabelę z danymi uczniów, może dodawać, usuwać i edytować dane.
+Po każdej zmianie dane są zapisywane do bazy danych.
+
+Główna logika operacji na danych znajduje się w klasie 
+\texttt{SchoolService}. Interfejs użytkownika wywołuje metody serwisu, 
+a serwis korzysta z \texttt{AppDbContext}, aby zapisać albo odczytać 
+dane z bazy.
+
+\section{Realizacja operacji CRUD}
+
+CRUD wygląda bardzo czytelnie i prosto, ponieważ Entity Framework Core 
+pozwala na łatwe operacje na danych.
+
+Pokaże realizację operacji CRUD na przykładzie modułu uczniów.
+
+\lstinputlisting[
+  language={[Sharp]C},
+  caption={Przykład CRUD z danymi ucznia w serwisie},
+  label={lst:addstudent}
+]{src/CRUDStudent.cs}
+
+Przy pobieraniu złożonych danych użyto metody 
+\texttt{Include()}, aby pobrać również dane powiązane, 
+na przykład ucznia i grupę dla zapisu.
+
+\lstinputlisting[
+  language={[Sharp]C},
+  caption={Przykład pobierania bardziej złożonych danych z bazy, 
+  na przkładzie enrollments},
+  label={lst:getenrollments},
+  firstline=0,
+  lastline=11
+]{src/enrellments.cs}
+
+Przy dodawaniu zapisu, sprawdzamy, czy uczeń nie jest już zapisany 
+do tej samej grupy oraz czy grupa nie jest pełna.
+
+\lstinputlisting[
+  language={[Sharp]C},
+  caption={Przykład dodawania zapisu z walidacją na przkładzie enrollments},
+  label={lst:addenrollment},
+  firstline=13,
+  lastline=36
+]{src/enrellments.cs}
+
+\section{Mechanizmy logowania i autoryzacji}
+
+Zakłada się, że korzysta z niej jedna osoba obsługująca szkołę językową, 
+ale w przyszłości
+można dodać logowanie dla pracowników, dodać logi, żeby było widocznie
+kto i kiedy dokonał zmian w danych.
+
+\section{Organizacja nawigacji}
+
+Nawigacja została zorganizowana przez panel wyboru. 
+Można przełączać się między modułami za pomocą przycisków.
+
+Poniżej pokazuje fragment panelu wyboru
+
+\lstinputlisting[
+  language={[Sharp]C},
+  caption={Widok panelu wyboru modułów},
+  label={lst:nawigacja}
+]{src/nav.xaml}
+
+Oraz click handler, który zmienia aktualnie wyświetlany widok.
+
+\lstinputlisting[
+  language={[Sharp]C},
+  caption={Przykładowe handlerzy nawigacji między modułami},
+  label={lst:nawigacjaClick}
+]{src/nav.xaml.cs}
+
+\section{Interfejs użytkownika}
+
+Interfejs użytkownika składa się z głównego ekranu, prawego panelu wyboru oraz
+ tabel i formularzy w oddzielnych modułach po ich wybraniu. 
+
+Chcę pokazać jak zrealizowana tabela rekordów 
+i formularze w XAML na przykladzie uczniów. 
+
+\lstinputlisting[
+  language={[Sharp]C},
+  caption={XAML dla tabeli uczniów i formularza},
+  label={lst:studentsXAML}
+]{src/students.xaml}
+
+\section{Stylizacja aplikacji}
+Postarałem się, żeby był łatwy dostęp 
+do wszystkich funkcji i układ był prosty, 
+bez zbędnej informacji, żeby użytkownik od razu wiedział, gdzie co jest.
+
+Aplikacja została wystylizowana w kolorach fioletowym,
+ żółtym oraz białym jako neutralnym, 
+ żeby wyglądalo atrakcyjnie i przyciágajáco. 
+ Oraz mi bardzo podobajá się połączenie fioletu i żółtego,
+ które jest kontrastowe, ale jednocześnie przyjemne dla oka.
+
+\section{Walidacja danych w kodzie}
+
+Poniżej pokazuję przykład funkcji walidacji danych ucznia. 
+Funkcja \texttt{ValidateStudentData()} sprawdza poprawność 
+danych ucznia przed dodaniem lub edycją rekordu. Weryfikuje, 
+czy wymagane pola są uzupełnione, czy numer telefonu i adres
+ e-mail mają poprawny format oraz czy telefon lub e-mail nie są 
+ już przypisane do innego ucznia. W przypadku błędów funkcja 
+ oznacza niepoprawne pola i wyświetla komunikat dla użytkownika.
+
+
+\lstinputlisting[
+  language={[Sharp]C},
+  caption={Przykład funkcji walidacji na danych ucznia},
+  label={lst:walidacja}
+]{src/walidacjastudentow.cs}

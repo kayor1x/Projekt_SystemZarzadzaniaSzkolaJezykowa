@@ -1,0 +1,37 @@
+\chapter{Technologie wykorzystane w projekcie}
+
+\section{Technologie interfejsu użytkownika}
+
+Do stworzenia interfejsu użytkownika wykorzystano technologię WPF.
+Za pomocy tej technologii można tworzyć estetyczne i funkcjonalne aplikacje desktopowe dla systemu Windows.
+
+\section{Technologie dostępu do danych}
+
+Do obsługi danych wykorzystano Entity Framework Core. 
+W projekcie służy on do łączenia klas C\# z tabelami w bazie danych. 
+
+
+\section{Biblioteki i narzędzia}
+
+W projekcie użyto pakietów Entity Framework Core potrzebnych do pracy z bazą. Najważniejsze pakiety to  
+\begin{itemize}
+  \item \texttt{Microsoft.EntityFrameworkCore},
+  \item \texttt{Microsoft.EntityFrameworkCore.SqlServer}, 
+  \item \texttt{Microsoft.EntityFrameworkCore.Tools},
+  \item \texttt{Microsoft.EntityFrameworkCore.Design}.
+\end{itemize}
+
+\section{Uzasadnienie wyboru technologii}
+
+WPF został wybrany bo mieliśmy doświadczenie z tą technologią 
+na laboratoriach i ma bardzo wygodny edytor i debugging w Visual Studio. 
+
+Entity Framework Core został wybrany, ponieważ 
+udostępnia wygodny sposób mapowania klas na tabele i 
+operowania danymi bez konieczności pisania zapytań SQL.
+
+SQL Server LocalDB został użyty dlatego, że 
+jest prosty i dobrze integruje się z Entity Framework Core.
+
+Ten zestaw technologii jest wystarczający dla 
+realizacji celu projektu.

@@ -1,0 +1,202 @@
+\chapter{Prezentacja warstwy użytkowej projektu}
+\raggedbottom
+\section{Interfejs użytkownika}
+
+Na głównym ekranie znajduje się powitalna wiadomość z opisem funkcjonalności, niewielka statystyka
+oraz panel wyboru, który jest zawsze dostępny z jakiegokolwiek modułu.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.80\textwidth]{figures/main.eps}
+\caption{Główny widok.}
+\end{figure}
+
+Nacisknięcie przycisku Uczniowie, użytkownika przekieruje na widok zarządzania uczniami.
+W bloku po lewej stronie mamy tabele i formularz, w nim możemy wybierać rekordy z tabeli,
+automatycznie wypełniając pola formularza danymi ucznia, dodawać, edytować i usuwać uczniów, 
+także dla wygodności na dołu mamy przycisk wyczyść formularz
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{figures/uczniowie.eps}
+\caption{Widok Uczniowie - wypełniony formularz po wybraniu rekordu.}
+\end{figure}
+
+Tutaj widzimy jak działa walidacja danych. 
+ Jeżeli użytkownik próbuje dodać ucznia z 
+ powtarzającymi się/niepoprawnymi danymi/brakiem danych,
+ system blokuje dodanie i pokazuje komunikat o błędzie.
+ W tym przypadku próbowałem dodać ucznia z takim samym telefonem i emailem,
+ który już istnieje w bazie danych
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/uczniowie_warnadd.eps}
+\caption{Widok uczniowie - ostrzeżenie o dodaniu, niepoprawne dane.}
+\end{figure}
+
+Na tym zdjęciu mamy ostrzeżenie o usunięciu, 
+ponieważ próbowałem usunąć ucznia, 
+który jest zapisany do grupy.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/uczniowie_warnusun.eps}
+\caption{Widok uczniowie - ostrzeżenie o usunięciu, bo jest powiązany z innymi danymi.}
+\end{figure}
+
+Dalej następne widoki są podobne, ale mają różne pola i różne dane.
+Z tego co rózni widok lektorzy, to mamy dropdown specjalizacji, który pobiera dane 
+z bazy danych i nie daje możliwości wprowadzić błędne dane
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/lektorzy_dropspec.eps}
+\caption{Widok lektorzy - dropdown specjalizacji.}
+\end{figure}
+
+Do lektorów też jest walidacja jednakowa do uczniów, jeżeli pola bedą puste, wyrzuci błąd.
+Na tym przykładzie próbowałem dodać lektora z tym samym emailem.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/lektorzy_warnadd.eps}
+\caption{Widok lektorzy - ostrzeżenie o dodaniu, niepoprawne dane.}
+\end{figure}
+
+W module kursy mamy wszystko to samo, co i w poprzednich, 
+ale bez dropdown jak u widoka Lektorzy
+(Można było zrobić dropdowny do pól języku i poziomu, ale zapomniałem o tym)
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/kursy.eps}
+\caption{Widok kursy}
+\end{figure}
+
+Tutaj pokazany przykład z pustymi polami, działa podobnie i w innych modułach
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/kursy_warn.eps}
+\caption{Widok kursy - walidacja na puste pola.}
+\end{figure}
+
+Alert na próbie usunięcia kursu, który jest powiązany z grupą
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/kursy_warnusun.eps}
+\caption{Widok kursy - ostrzeżenie o usunięciu.}
+\end{figure}
+
+Na widoku grupy mamy dropdown kursów i lektorów, żeby łatwo było wybrać powiązane dane 
+i nie było ryzyka wpisania błędnych danych, także mamy wybór daty rozpoczęcia grupy,
+także zeby nie było ryzyka wpisania błędnej daty
+
+Tutaj nie mamy automatycznego wypełniania pól formularza po wybraniu rekordu,
+bo nie ma możliwości edycji grupy, tylko usuwanie, bo ustalamy grupę raz,
+dalej w razie zakończenia kursu w tej grupie, usuwamy jej po prostu
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/grupy_dropkurs.eps}
+\caption{Widok grupy - dropdown kursów.}
+\end{figure}
+
+Tutaj jeszcze pokazuję dropdown lektorów, 
+jeżeli dodamy nowego lektora w modułu Lektorzy, 
+to on od razu pojawi się w dropdownie
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/grupy_droplektor.eps}
+\caption{Widok grupy - dropdown lektorów.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/grupy_warn.eps}
+\caption{Widok grupy - walidacja pustych pól.}
+\end{figure}
+
+Na tym zdjęciu mamy ostrzeżenie o usunięciu grupy, która jest powiązana z zapisami,
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/grupy_warnusun.eps}
+\caption{Widok grupy - ostrzeżenie o usunięciu.}
+\end{figure}
+
+W tym modułu zapisujemy uczniów do grup.
+ Mamy dropdown grup i dropdown uczniów, 
+żeby łatwo było wybrać dane, bez błedów wpisywania.
+
+Zamiast edycji mamy możliwość zmiany aktywności zapisu.
+Jezeli zapis jest nieaktywny, to znaczy, że uczeń nie chodzi na zajęcia,
+ale jego dane są zachowane, więc można go ponownie aktywować.
+Także gdy uczeń jest nieaktywny, nie możemy dodać płatności, bo nie chodzi na zajęcia.
+Pokażę to na następnym zdjęciu
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/zapisy_nieaktywna.eps}
+\caption{Widok zapisów - nieaktywny uczeń.}
+\end{figure}
+
+Widzimy, że nie ma w dropdownie zapisu Anny Kowalskiej w grupie A, bo jest on nieaktywny, 
+więc nie możemy dodać płatności
+
+Mowiąc o tym widoku, mamy w nim możliwość zmiany statusu płatności, podobnie do aktywności w zapisach.
+Gdy uczeń zrealizuje płatność za kursy, wymaganą w dniu, zapisanym w tabeli, 
+zmieniamy status.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/platnosc_nieaktywna.eps}
+\caption{Widok płatności - nieaktywny uczeń nie widoczny.}
+\end{figure}
+
+Aktywowałem ucznia Anna w grupie A1, teraz w płatnościach będzie jej widać w dropdownie 
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/zapisy_aktywna.eps}
+\caption{Widok zapisów - aktywny uczeń.}
+\end{figure}
+
+W formularzu pojawił się aktywowany uczeń
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/platnosc_aktywna.eps}
+\caption{Widok płatności - po aktywacji uczeń jest widoczny w dropdownie.}
+\end{figure}
+
+Te widoki też mają podstawową walidację, przykłady alertów są widoczne na następujących screenach
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/zapisy_warn.eps}
+\caption{Widok zapisy - walidacja pustych pól.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/zapisy_warnadd.eps}
+\caption{Widok zapisy - próba dodawania ucznia do grupy w której już uczęstniczy.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/platnosci_warn.eps}
+\caption{Widok płatności - walidacja ujemnej liczby w płatnościach.}
+\end{figure}
+
+
+
+\section{Opis działania najważniejszych funkcjonalności}
+
+Nie ma jakiejś jednej najważniejszej funkcjonalności, bo wszystkie są ważne.
+W punkcie wyżej już wszystko dokładnie postarałem się opisać, walidacje, szegóły działania
+i tak dalej, więc tutaj nie będę się powtarzał.

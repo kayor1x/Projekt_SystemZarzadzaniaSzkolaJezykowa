@@ -1,0 +1,35 @@
+\chapter{Instrukcja uruchomienia projektu}
+
+\section{Wymagania systemowe}
+
+Do uruchomienia projektu potrzebny jest komputer z systemem Windows. 
+Projekt najlepiej uruchomić w Visual Studio 2022.
+\section{Sposób konfiguracji środowiska}
+
+Należy zainstalować Visual Studio 2022. 
+Podczas instalacji trzeba zaznaczyć składnik \texttt{.NET desktop development}. 
+SQL Server LocalDB należy doinstalować razem z Visual Studio albo jako osobny składnik.
+
+
+\section{Instrukcja uruchomienia aplikacji}
+Kod źródłowy projektu oraz dokumentacji znajduje się w repozytorium GitHub:
+
+\url{https://github.com/kayor1x/Projekt_SystemZarzadzaniaSzkolaJezykowa}
+
+Aby uruchomić projekt należy wykonać następujące kroki:
+
+\begin{enumerate}
+  \item Sklonować repozytorium z projektem na swój komputer. 
+  \item Uruchomić plik \texttt{LanguageSchoolManager.sln} w Visual Studio.
+  \item Poczekać, aż zostaną przywrócone pakiety NuGet.
+  \item Po uruchomieniu można korzystać z aplikacji.
+\end{enumerate}
+
+\section{Informacje dotyczące bazy danych}
+
+Aplikacja korzysta z SQL Server LocalDB. Nazwa bazy danych to
+ \texttt{LanguageSchoolManagerDb}. Baza jest tworzona automatycznie przy 
+ pierwszym uruchomieniu programu. Użytkownik nie będzie musiał ręcznie tworzyć tabel.
+
+Połączenie z bazą znajduje się w klasie \texttt{AppDbContext}. 
+W projekcie użyto lokalnego connection stringa dla \texttt{MSSQLLocalDB}.

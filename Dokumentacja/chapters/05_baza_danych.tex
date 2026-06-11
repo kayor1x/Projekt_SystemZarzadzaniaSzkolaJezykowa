@@ -1,0 +1,75 @@
+\chapter{Projekt bazy danych}
+
+\section{Model danych}
+
+Baza danych została zaprojektowana odpowiedno do potrzeb aplikacji 
+
+Znajdują się następujące główne encje:
+
+\begin{itemize}
+  \item \texttt{Students}
+  \item \texttt{Teachers}
+  \item \texttt{Courses}
+  \item \texttt{CourseGroups}
+  \item \texttt{Enrollments}
+  \item \texttt{Payments}
+\end{itemize}
+
+\section{Diagram ERD}
+
+Poniżej pokazuje schematycznie tabele oraz relacje między nimi za pomocy
+diagramu ERD.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/ERD.eps}
+\caption{Diagram ERD bazy danych projektu}
+\end{figure}
+
+\section{Relacje i klucze}
+
+W projekcie zastosowano relacje odpowiadające rzeczywistym zależnościom. 
+Jeden kurs może mieć wiele grup. Jeden lektor może prowadzić wiele grup. 
+Jeden uczeń może mieć wiele zapisów. Jedna grupa może mieć wiele zapisów. 
+Jeden zapis może mieć wiele płatności.
+
+Klucze obce zostały zapisane w klasach modeli, na przykład \texttt{CourseId} 
+w klasie \texttt{CourseGroup}
+
+\lstinputlisting[
+  language={[Sharp]C},
+  caption={Przykład definicji modelu danych CourseGroup},
+  label={lst:dbcontextfragment},
+  firstline=13,
+  lastline=29
+]{src/bd.cs}
+
+\lstinputlisting[
+  language={[Sharp]C},
+  caption={Przykład konfiguracji relacji w AppDbContext},
+  label={lst:dbcontextfragment},
+  firstline=0,
+  lastline=12
+]{src/bd.cs}
+
+\section{Normalizacja}
+
+Baza danych w projekcie została znormalizowana głównie do 
+3N. Dane podzielono na osobne tabele, 
+np. uczniowie, nauczyciele, kursy, grupy kursów, zapisy i płatności. 
+Dzięki temu dane nie powtarzają się niepotrzebnie, 
+a tabele są połączone kluczami obcymi, np. CourseId i TeacherId.
+
+\section{Migracje bazy danych}
+
+Baza danych jest tworzona automatycznie przy uruchomieniu programu. 
+Wykorzystano metodę \texttt{EnsureCreated()}, 
+która sprawdza, czy baza istnieje,
+ a jeżeli nie istnieje, tworzy ją na podstawie klas modeli.
+
+\section{Integralność danych}
+
+Program nie pozwala swobodnie usunąć danych, które 
+są powiązane z innymi rekordami. Przykładowo nie powinno się usuwać kursu, 
+który ma już przypisaną grupę.
+

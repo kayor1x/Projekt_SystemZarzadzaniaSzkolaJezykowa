@@ -1,0 +1,67 @@
+\chapter{Architektura i struktura aplikacji}
+
+\section{Architektura aplikacji}
+
+Cel aplikacji jest dość prosta, więc architektura jest również prosta.
+
+Projekt można podzielić na kilka prostych części:
+
+\begin{itemize}
+  \item warstwa modeli, czyli klasy opisujące dane w systemie,
+  \item warstwa danych, czyli klasa \texttt{AppDbContext} odpowiedzialna za połączenie z bazą,
+  \item warstwa logiki, czyli klasa \texttt{SchoolService}, w której znajdują się operacje na danych,
+  \item warstwa interfejsu, czyli \texttt{MainWindow.xaml} oraz nawigacja 
+  i obsługa zdarzeń w \texttt{MainWindow.xaml.cs}.
+\end{itemize}
+
+\section{Struktura folderów oraz organizacja kodu}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.55\textwidth]{figures/Architektura.eps}
+\caption{Struktura projektu w Visual Studio}
+\end{figure}
+
+
+Folder \texttt{Models} zawiera klasy mapowane na tabele w bazie danych. 
+Folder \texttt{Data} zawiera konfigurację bazy danych. 
+Folder \texttt{Services} zawiera metody odpowiedzialne 
+za pobieranie, dodawanie, edycję i usuwanie danych.
+
+\section{Zastosowane wzorce projektowe}
+
+W projekcie zastosowano prosty podział odpowiedzialności. 
+Klasy modeli odpowiadają tylko za dane. Klasa \texttt{AppDbContext} 
+odpowiada za połączenie z bazą i relacje. Klasa \texttt{SchoolService} 
+pełni rolę warstwy pośredniej między interfejsem a bazą danych.
+
+Widok znajduje się w pliku XAML, 
+a obsługa kliknięć i wywoływanie metod serwisu znajduje się w pliku 
+\texttt{MainWindow.xaml.cs}.
+
+\section{Mechanizmy walidacji danych}
+
+Walidacja danych została wykonana głównie w części obsługi formularzy. 
+Program sprawdza, czy wymagane pola nie są puste, czy telefon ucznia ma 
+odpowiednią liczbę cyfr oraz czy adres e-mail zawiera znak \texttt{@} i kropkę.
+ Dodatkowo program sprawdza, czy nie istnieje już uczeń z takim samym telefonem 
+ lub adresem e-mail.
+
+W przypadku lektorów sprawdzany jest adres e-mail oraz wybór specjalizacji. 
+Specjalizacja nie jest wpisywana ręcznie, tylko wybierana z listy rozwijanej.
+ Zmniejsza to ryzyko wpisania błędnych danych.
+
+\section{Obsługa błędów i wyjątków}
+W projekcie mam zwykłą obsługę błędów.
+Jeżeli użytkownik wpisze niepoprawne dane, program pokazuje komunikat 
+i podświetla błędne pole. Jeżeli użytkownik próbuje usunąć rekord, 
+który jest powiązany z innymi danymi, aplikacja pokazuje komunikat, 
+że usunięcie nie jest możliwe.
+
+
+\section{Czytelność i organizacja projektu}
+
+Kod został podzielony na pliki według tego, czego dotyczą. 
+Jedynie, co można byłoby ulepszyć, to rozdzielenie widoków, 
+bo na razie wszystko zrealizowane w jedmym \texttt{MainWindow.xaml} 
++ \texttt{MainWindow.xaml.cs}. 
